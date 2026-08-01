@@ -1,9 +1,3 @@
-const DOWNLOAD_HREF = "assets/downloads/BOSU-Services-Offre-de-Service.docx";
-const DOWNLOAD_NAME = {
-  en: "BOSU-Trading-Corporate-Profile-Service-Offer.docx",
-  fr: "BOSU-Trading-Dossier-Presentation-Offre-de-Service.docx",
-};
-
 const translations = {
   en: {
     metaTitle: "BOSU TRADING — Commercial Supply & Industrial Solutions",
@@ -11,7 +5,6 @@ const translations = {
       "BOSU TRADING — industrial procurement, commercial trading, and equipment supply for energy, mining, oil & gas, and construction.",
     navAbout: "About",
     navActivities: "Activities",
-    navPartners: "Partners",
     navContact: "Contact",
     heroKicker: "Commercial Supply & Industrial Solutions",
     heroHeadline: "Industrial supply, heavy equipment, and security solutions.",
@@ -35,20 +28,6 @@ const translations = {
     actSafety: "Fire Safety & Access Control",
     actSafetyDesc:
       "Fire suppression and industrial security gear, guard tour patrol monitoring, and smart biometric access.",
-    partnersLabel: "Partners",
-    partnersTitle: "Strategic brands we work with.",
-    partnerTas: "Precision mechanical components, gears, and gearbox replacement parts.",
-    partnerAfritrac: "Certified mechanical solutions and specialized equipment distribution.",
-    partnerZoomlion: "Mobile cranes, telescopic cranes, and heavy lifting equipment.",
-    partnerXcmg: "Wheel loaders, earthmoving machinery, and road construction equipment.",
-    partnerToyota: "Commercial 4x4 utility vehicles and industrial pick-up trucks.",
-    trackLabel: "Track record",
-    trackTitle: "Selected deliveries.",
-    trackElwassal: "Gravel crushing plant machinery, transport trucks, and heavy loaders.",
-    trackChetehouna: "Ready-mix concrete plant machinery and specialized spare parts.",
-    trackHassa: "Mechanical components and spare parts for stone crushing operations.",
-    trackAgrolog: "Commercial trucks and fleet logistics equipment.",
-    trackBenbordi: "Regular supply of mechanical spare parts and maintenance equipment.",
     contactLabel: "Contact",
     contactTitle: "Let’s discuss your next supply.",
     contactCopy:
@@ -61,7 +40,6 @@ const translations = {
       "BOSU TRADING — approvisionnement industriel, commerce et fourniture d’équipements pour l’énergie, les mines, le pétrole & gaz et le BTP.",
     navAbout: "À propos",
     navActivities: "Activités",
-    navPartners: "Partenaires",
     navContact: "Contact",
     heroKicker: "Fourniture Industrielle, Équipements Lourds & Solutions de Sécurité",
     heroHeadline: "Fourniture industrielle, engins lourds et solutions de sécurité.",
@@ -85,21 +63,6 @@ const translations = {
     actSafety: "Sécurité Anti-Incendie & Contrôle d’Accès",
     actSafetyDesc:
       "Extinction d’incendie et protection industrielle, contrôle de ronde intelligent (Guard Tour) et accès biométrique.",
-    partnersLabel: "Partenaires",
-    partnersTitle: "Marques stratégiques.",
-    partnerTas: "Composants mécaniques de précision, pignons et pièces de boîtes de vitesses.",
-    partnerAfritrac: "Solutions mécaniques certifiées et distribution d’équipements spécialisés.",
-    partnerZoomlion: "Grues mobiles, télescopiques et équipements de levage.",
-    partnerXcmg: "Chargeuses, engins de terrassement et équipements de construction routière.",
-    partnerToyota: "Véhicules utilitaires tout-terrain (4x4) et pick-up industriels.",
-    trackLabel: "Références",
-    trackTitle: "Projets réalisés.",
-    trackElwassal:
-      "Équipements de concasseurs à gravier, camions de transport et chargeuses lourdes.",
-    trackChetehouna: "Équipements et pièces de rechange pour station et centrale à béton.",
-    trackHassa: "Pièces mécaniques et composants pour concasseurs et carrières.",
-    trackAgrolog: "Camions de transport et solutions logistiques pour parc roulant.",
-    trackBenbordi: "Fourniture régulière de pièces de rechange mécaniques d’origine.",
     contactLabel: "Contact",
     contactTitle: "Parlons de votre prochain besoin.",
     contactCopy:
@@ -109,7 +72,7 @@ const translations = {
 };
 
 const langButtons = document.querySelectorAll(".lang-btn");
-const offerLink = document.getElementById("offer-service");
+const offerButton = document.getElementById("offer-service");
 
 function getSavedLang() {
   const saved = localStorage.getItem("bosu-lang");
@@ -143,11 +106,6 @@ function setLanguage(lang) {
     }
   });
 
-  if (offerLink) {
-    offerLink.setAttribute("href", DOWNLOAD_HREF);
-    offerLink.setAttribute("download", DOWNLOAD_NAME[lang]);
-  }
-
   langButtons.forEach((btn) => {
     const active = btn.dataset.lang === lang;
     btn.classList.toggle("is-active", active);
@@ -162,5 +120,11 @@ langButtons.forEach((btn) => {
     setLanguage(btn.dataset.lang);
   });
 });
+
+if (offerButton) {
+  offerButton.addEventListener("click", () => {
+    // Placeholder — wire up Offer Service behavior when ready.
+  });
+}
 
 setLanguage(getSavedLang());

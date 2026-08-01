@@ -351,22 +351,18 @@ a {
   border-top: 1px solid var(--line);
 }
 
-.activities,
-.track {
+.activities {
   background:
     linear-gradient(135deg, rgba(13, 18, 24, 0.96), rgba(26, 40, 54, 0.94)),
     radial-gradient(80% 60% at 90% 10%, rgba(198, 224, 0, 0.12), transparent 50%);
   color: var(--white);
 }
 
-.activities .section-label,
-.track .section-label {
+.activities .section-label {
   color: rgba(247, 249, 251, 0.65);
 }
 
-.activity-list,
-.partner-list,
-.track-list {
+.activity-list {
   list-style: none;
   margin: 2.75rem 0 0;
   padding: 0;
@@ -375,13 +371,7 @@ a {
   border-top: 1px solid rgba(247, 249, 251, 0.16);
 }
 
-.partner-list {
-  border-top-color: var(--line);
-}
-
-.activity-list li,
-.partner-list li,
-.track-list li {
+.activity-list li {
   display: grid;
   grid-template-columns: minmax(11rem, 0.95fr) 1.35fr;
   gap: 1rem 2rem;
@@ -390,28 +380,16 @@ a {
   border-bottom: 1px solid rgba(247, 249, 251, 0.16);
 }
 
-.partner-list li {
-  border-bottom-color: var(--line);
-}
-
-.activity-name,
-.partner-name,
-.track-name {
+.activity-name {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(1.15rem, 2.3vw, 1.45rem);
   letter-spacing: -0.02em;
 }
 
-.activity-desc,
-.partner-desc,
-.track-desc {
+.activity-desc {
   font-weight: 300;
   color: rgba(247, 249, 251, 0.78);
-}
-
-.partner-desc {
-  color: var(--ink-soft);
 }
 
 .contact-link {
@@ -500,9 +478,7 @@ a {
     padding-bottom: 2.25rem;
   }
 
-  .activity-list li,
-  .partner-list li,
-  .track-list li {
+  .activity-list li {
     grid-template-columns: 1fr;
     gap: 0.35rem;
   }
