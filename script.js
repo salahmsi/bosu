@@ -72,7 +72,6 @@ const translations = {
 };
 
 const langButtons = document.querySelectorAll(".lang-btn");
-const offerButton = document.getElementById("offer-service");
 
 function getSavedLang() {
   const saved = localStorage.getItem("bosu-lang");
@@ -120,11 +119,5 @@ langButtons.forEach((btn) => {
     setLanguage(btn.dataset.lang);
   });
 });
-
-if (offerButton) {
-  offerButton.addEventListener("click", () => {
-    // Placeholder — wire up Offer Service behavior when ready.
-  });
-}
 
 setLanguage(getSavedLang());
